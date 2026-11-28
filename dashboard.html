@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Editorial Studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.sidebar {
+  width: 240px;
+  background-color: #0a0a0a;
+  border-right: 1px solid #1f1f1f;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 22px 20px;
+  border-bottom: 1px solid #1f1f1f;
+}
+
+.sidebar-menu {
+  flex: 1;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  color: #8c8c8c;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.nav-link:hover {
+  background-color: #141414;
+  color: #ffffff;
+}
+
+.nav-link.active {
+  background-color: #1a1a1a;
+  color: #ffffff !important;
+  border-left: 3px solid #f04023;
+  font-weight: 600;
+}
+
+.sidebar-user {
+  padding: 14px 18px;
+  border-top: 1px solid #1f1f1f;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #060606;
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #f04023;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.main-content {
+  margin-left: 240px;
+  padding: 28px 32px;
+  min-height: 100vh;
+}
+
+.btn-orange {
+  background-color: #f04023;
+  color: #ffffff;
+  border: 1px solid #f04023;
+}
+
+.btn-orange:hover {
+  background-color: #d63318;
+  color: #ffffff;
+  border-color: #d63318;
+}
+
+.card-dark {
+  background-color: #0c0c0c;
+  border: 1px solid #1f1f1f;
+}
+
+.stat-card-blue {
+  border-left: 4px solid #0d6efd !important;
+}
+
+.stat-card-orange {
+  border-left: 4px solid #f04023 !important;
+}
+
+.stat-card-green {
+  border-left: 4px solid #198754 !important;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+  }
+  .main-content {
+    margin-left: 0;
+    padding: 16px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="fw-bold text-white fs-6 d-flex align-items-center gap-2">
+        <i class="bi bi-layers-half text-danger"></i>
+        <span>EDITORIAL STUDIO</span>
+      </div>
+      <div class="text-secondary small mt-1">College Mini Project 2026</div>
+    </div>
+
+    <div class="sidebar-menu">
+      <div class="text-secondary text-uppercase px-2 py-1 small fw-bold" style="font-size: 10px; letter-spacing: 0.5px;">Navigation</div>
+      <a href="index.html" class="nav-link"><i class="bi bi-house-door"></i> Home (Landing)</a>
+      <a href="dashboard.html" class="nav-link active"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a href="board.html" class="nav-link"><i class="bi bi-kanban"></i> Editorial Board</a>
+      <a href="editor.html" class="nav-link btn-orange rounded-pill text-center text-white mt-3 py-2 fw-bold justify-content-center"><i class="bi bi-pencil-square"></i> Write Article</a>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar">D</div>
+      <div>
+        <div class="fw-bold text-white small">Devansh</div>
+        <div class="text-secondary small" style="font-size: 11px;">Lead Editor &bull; Admin</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="card card-dark p-4 mb-4 rounded-3 shadow-sm">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <h1 class="h4 text-white fw-bold mb-0">Editorial Dashboard</h1>
+            <span class="badge bg-danger">Studio Live</span>
+            <span class="badge bg-secondary">Bootstrap 5.3</span>
+          </div>
+          <p class="text-secondary small mb-0">Welcome back, Devansh. Manage workflow stages, peer review, and publication status.</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="index.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3"><i class="bi bi-house me-1"></i>Landing Page</a>
+          <a href="board.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3"><i class="bi bi-kanban me-1"></i>Workflow Board</a>
+          <a href="editor.html" class="btn btn-orange btn-sm rounded-pill px-3 fw-bold"><i class="bi bi-plus-lg me-1"></i>New Article</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="card card-dark stat-card-blue h-100 p-3 rounded-3 shadow-sm">
+          <div class="d-flex justify-content-between align-items-center text-secondary mb-1">
+            <span class="text-uppercase fw-bold small">Total Articles</span>
+            <i class="bi bi-journal-text fs-4 text-primary"></i>
+          </div>
+          <div class="h2 text-white fw-bold my-1">3</div>
+          <div class="text-secondary small mb-2">Active stories in pipeline</div>
+          <div class="progress bg-secondary" style="height: 5px;">
+            <div class="progress-bar bg-primary" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card card-dark stat-card-orange h-100 p-3 rounded-3 shadow-sm">
+          <div class="d-flex justify-content-between align-items-center text-secondary mb-1">
+            <span class="text-uppercase fw-bold small">In Review</span>
+            <i class="bi bi-clock-history fs-4 text-warning"></i>
+          </div>
+          <div class="h2 text-white fw-bold my-1">1</div>
+          <div class="text-secondary small mb-2">Pending editorial approval</div>
+          <div class="progress bg-secondary" style="height: 5px;">
+            <div class="progress-bar bg-warning" style="width: 33%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card card-dark stat-card-green h-100 p-3 rounded-3 shadow-sm">
+          <div class="d-flex justify-content-between align-items-center text-secondary mb-1">
+            <span class="text-uppercase fw-bold small">Published</span>
+            <i class="bi bi-check2-circle fs-4 text-success"></i>
+          </div>
+          <div class="h2 text-white fw-bold my-1">2</div>
+          <div class="text-secondary small mb-2">Live on editorial platform</div>
+          <div class="progress bg-secondary" style="height: 5px;">
+            <div class="progress-bar bg-success" style="width: 67%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-8">
+        <div class="card card-dark h-100 rounded-3 shadow-sm">
+          <div class="card-header card-dark d-flex justify-content-between align-items-center py-3 border-secondary">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-table text-danger"></i>
+              <span class="fw-bold text-white">Editorial Articles Pipeline</span>
+            </div>
+            <span class="badge bg-secondary">3 stories</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+              <thead>
+                <tr class="text-secondary small text-uppercase">
+                  <th>Article Title</th>
+                  <th>Category</th>
+                  <th>Author</th>
+                  <th>Stage</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="fw-bold text-white">HTML5 &amp; CSS3 Project Guide</div>
+                    <div class="text-secondary small">Semantic structure &amp; responsive layouts</div>
+                  </td>
+                  <td><span class="badge bg-secondary">Web Dev</span></td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="badge rounded-circle bg-danger p-1" style="width: 18px; height: 18px;">D</span>
+                      <span class="small">Devansh</span>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-warning text-dark"><i class="bi bi-clock me-1"></i>In Review</span></td>
+                  <td><a href="editor.html" class="btn btn-orange btn-sm rounded-pill px-3"><i class="bi bi-pencil me-1"></i>Review</a></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="fw-bold text-white">Database Management Systems</div>
+                    <div class="text-secondary small">Relational schemas and SQL query indexing</div>
+                  </td>
+                  <td><span class="badge bg-secondary">Database</span></td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="badge rounded-circle bg-success p-1" style="width: 18px; height: 18px;">A</span>
+                      <span class="small">Ayush</span>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Published</span></td>
+                  <td><a href="board.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3"><i class="bi bi-eye me-1"></i>View</a></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="fw-bold text-white">Computer Networks Notes</div>
+                    <div class="text-secondary small">OSI 7 layer architecture &amp; TCP/IP protocols</div>
+                  </td>
+                  <td><span class="badge bg-secondary">Networking</span></td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="badge rounded-circle bg-danger p-1" style="width: 18px; height: 18px;">D</span>
+                      <span class="small">Devansh</span>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-secondary"><i class="bi bi-pencil me-1"></i>Draft</span></td>
+                  <td><a href="editor.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3"><i class="bi bi-pencil me-1"></i>Edit</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card card-dark mb-3 rounded-3 shadow-sm">
+          <div class="card-header card-dark fw-bold text-white py-3 border-secondary d-flex align-items-center gap-2">
+            <i class="bi bi-diagram-3 text-warning"></i>
+            <span>Workflow Stages</span>
+          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item card-dark d-flex justify-content-between align-items-center py-2 border-secondary">
+              <span class="small text-white"><i class="bi bi-circle-fill text-secondary me-2" style="font-size: 8px;"></i>Draft Stage</span>
+              <span class="badge bg-secondary rounded-pill">1 Story</span>
+            </li>
+            <li class="list-group-item card-dark d-flex justify-content-between align-items-center py-2 border-secondary">
+              <span class="small text-white"><i class="bi bi-circle-fill text-warning me-2" style="font-size: 8px;"></i>In Peer Review</span>
+              <span class="badge bg-warning text-dark rounded-pill">1 Story</span>
+            </li>
+            <li class="list-group-item card-dark d-flex justify-content-between align-items-center py-2 border-secondary">
+              <span class="small text-white"><i class="bi bi-circle-fill text-success me-2" style="font-size: 8px;"></i>Published Releases</span>
+              <span class="badge bg-success rounded-pill">2 Stories</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card card-dark rounded-3 shadow-sm">
+          <div class="card-header card-dark fw-bold text-white py-3 border-secondary d-flex align-items-center gap-2">
+            <i class="bi bi-info-circle text-info"></i>
+            <span>Project Metadata</span>
+          </div>
+          <div class="card-body">
+            <div class="mb-3">
+              <div class="fw-bold text-white small">Project Name</div>
+              <div class="text-secondary small">Editorial Workflow Content Studio</div>
+            </div>
+            <div class="mb-3">
+              <div class="fw-bold text-white small">Tech Architecture</div>
+              <div class="text-secondary small">Semantic HTML5 &bull; CSS3 &bull; Bootstrap 5.3</div>
+            </div>
+            <div>
+              <div class="fw-bold text-white small mb-1">Project Authors</div>
+              <div class="d-flex gap-2">
+                <span class="badge bg-black border border-secondary text-white"><i class="bi bi-person me-1"></i>Devansh</span>
+                <span class="badge bg-black border border-secondary text-white"><i class="bi bi-person me-1"></i>Ayush</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
