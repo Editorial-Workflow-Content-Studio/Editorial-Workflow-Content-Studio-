@@ -1,0 +1,123 @@
+[
+  {
+    "id": 1,
+    "title": "Web Development Trends in 2026",
+    "slug": "web-development-trends-in-2026",
+    "category": "Technology",
+    "author": "Devansh",
+    "status": "review",
+    "scheduledAt": null,
+    "updatedAt": "2026-11-28T04:45:00.000Z",
+    "body": "Web development has seen substantial growth in semantic HTML5 standards and modern CSS3 capabilities. Building responsive user interfaces without heavy external frameworks is a key focus for lightweight, accessible web applications.\n\n### Core Architecture Principles\n\nClean code structure, semantic tags, and modular styling make codebases easier to maintain and understand for development teams.\n\n> Writing readable code is just as important as writing functional code.\n\nIn this mini-project, we implemented pure HTML5 and CSS3 workflows to demonstrate core frontend engineering principles without third-party libraries."
+  },
+  {
+    "id": 2,
+    "title": "Database Normalization Guide",
+    "slug": "database-normalization-guide",
+    "category": "Database",
+    "author": "Ayush",
+    "status": "published",
+    "scheduledAt": null,
+    "updatedAt": "2026-11-27T11:00:00.000Z",
+    "body": "Normalization organizes tables so that each fact lives in one place. First normal form removes repeating groups. Second normal form makes every non-key column depend on the whole key. Third normal form removes columns that depend on other non-key columns.\n\n### Why it matters\n\nA normalized schema is easier to update and less likely to store conflicting copies of the same data.\n\n> If a phone number changes, it should change in exactly one row."
+  },
+  {
+    "id": 3,
+    "title": "Computer Networks Fundamentals",
+    "slug": "computer-networks-fundamentals",
+    "category": "Networking",
+    "author": "Ashutosh",
+    "status": "draft",
+    "scheduledAt": null,
+    "updatedAt": "2026-11-26T08:20:00.000Z",
+    "body": "A computer network lets devices share data using agreed rules called protocols. The OSI model splits that work into layers, from physical signals up to the application people actually use.\n\n### TCP and UDP\n\nTCP checks delivery and keeps packet order. UDP sends packets quickly and leaves checking to the application. Web pages usually ride on TCP, while live games often prefer UDP."
+  },
+  {
+    "id": 4,
+    "title": "Operating Systems Core Concepts",
+    "slug": "operating-systems-core-concepts",
+    "category": "CS Core",
+    "author": "Devansh",
+    "status": "scheduled",
+    "scheduledAt": "2026-12-05T04:30:00.000Z",
+    "updatedAt": "2026-11-25T09:10:00.000Z",
+    "body": "An operating system manages processes, memory, files, and devices so many programs can share one machine. The scheduler decides which process runs next. Paging splits memory into frames so programs do not need one continuous block.\n\n### Scheduling\n\nFirst-come first-served is simple. Round robin gives each process a short turn. Priority scheduling runs urgent work first, and it needs a plan so low-priority work still finishes."
+  },
+  {
+    "id": 5,
+    "title": "Object Oriented Programming with Java",
+    "slug": "object-oriented-programming-with-java",
+    "category": "Programming",
+    "author": "Ayush",
+    "status": "published",
+    "scheduledAt": null,
+    "updatedAt": "2026-09-20T06:00:00.000Z",
+    "body": "Java programs are built from objects that bundle data and the methods that use it. Encapsulation keeps fields private. Inheritance lets a new class reuse an existing one. Polymorphism lets one method call do different work depending on the real object.\n\n> A Student and a Teacher can both respond to describeRole, each in their own way."
+  },
+  {
+    "id": 6,
+    "title": "Data Structures and Algorithms Basics",
+    "slug": "data-structures-and-algorithms-basics",
+    "category": "CS Core",
+    "author": "Ashutosh",
+    "status": "draft",
+    "scheduledAt": null,
+    "updatedAt": "2026-09-18T07:40:00.000Z",
+    "body": "Data structures decide how values sit in memory, and algorithms decide the steps that process them. Arrays give fast index access. Linked lists make inserts cheaper. Stacks remove the latest item first, and queues remove the oldest item first.\n\n### Choosing one\n\nPick the structure that matches the operations you perform most often, then measure the result."
+  },
+  {
+    "id": 7,
+    "title": "Compiler Design Introduction",
+    "slug": "compiler-design-introduction",
+    "category": "CS Core",
+    "author": "Devansh",
+    "status": "review",
+    "scheduledAt": null,
+    "updatedAt": "2026-11-22T12:15:00.000Z",
+    "body": "A compiler translates source code into a form the machine can run. The front end scans characters into tokens, checks grammar, and builds a syntax tree. The back end walks that tree and emits instructions.\n\n### Phases\n\nLexical analysis, parsing, semantic checks, and code generation happen in order. Each phase passes a clearer structure to the next one."
+  },
+  {
+    "id": 8,
+    "title": "SQL Joins for Beginners",
+    "slug": "sql-joins-for-beginners",
+    "category": "Database",
+    "author": "Ayush",
+    "status": "published",
+    "scheduledAt": null,
+    "updatedAt": "2026-11-12T05:05:00.000Z",
+    "body": "Joins combine rows from two tables using a shared key. An inner join keeps only matches. A left join keeps every row from the first table and fills gaps with null when the second table has no match.\n\n### Example idea\n\nStudents and enrolments meet on student id. Without that key, the result is a useless product of every row with every row."
+  },
+  {
+    "id": 9,
+    "title": "How HTTP Requests Work",
+    "slug": "how-http-requests-work",
+    "category": "Networking",
+    "author": "Ashutosh",
+    "status": "draft",
+    "scheduledAt": null,
+    "updatedAt": "2026-11-20T03:30:00.000Z",
+    "body": "HTTP is the request and response language of the web. A browser sends a method, a path, and headers. The server answers with a status code and a body. GET reads a resource, POST sends a new one, and PUT replaces what is already stored.\n\n> Status 200 means success. Status 404 means the path was not found."
+  },
+  {
+    "id": 10,
+    "title": "A Practical Git Workflow",
+    "slug": "a-practical-git-workflow",
+    "category": "Technology",
+    "author": "Devansh",
+    "status": "review",
+    "scheduledAt": null,
+    "updatedAt": "2026-11-21T10:00:00.000Z",
+    "body": "Git records snapshots of a project so a team can experiment without losing the last good version. Commit small changes with a clear message. Branches isolate new work until it is ready to merge.\n\n### Daily habit\n\nPull the latest main branch, do the work, review the diff, and commit. A short history is easier to trust than one giant commit at the end of the week."
+  },
+  {
+    "id": 11,
+    "title": "Sorting Algorithms Compared",
+    "slug": "sorting-algorithms-compared",
+    "category": "CS Core",
+    "author": "Ashutosh",
+    "status": "scheduled",
+    "scheduledAt": "2026-12-12T05:00:00.000Z",
+    "updatedAt": "2026-11-19T02:45:00.000Z",
+    "body": "Sorting arranges values so later searches are cheaper. Bubble sort swaps neighbours and is easy to trace by hand. Merge sort splits the list, sorts the halves, and merges them back. Quick sort picks a pivot and partitions the rest.\n\n### Cost\n\nFor large lists, merge sort and quick sort do far less work than bubble sort. The right choice still depends on memory and how nearly sorted the input already is."
+  }
+]
