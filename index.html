@@ -1,115 +1,203 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard - Editorial Studio</title>
+  <title>Editorial Studio - Content workflows that adapt to how you work</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="sidebar">
-    <div class="sidebar-header">
-      <div class="brand-title">EDITORIAL STUDIO</div>
-      <div class="brand-sub">Mini Project</div>
+  <div class="top-announcement d-flex justify-content-center align-items-center flex-wrap gap-1">
+    <span>Editorial Workflow &bull; College Mini Project 2026 &bull; Powered by Bootstrap 5.3</span>
+    <a href="dashboard.html" class="text-dark fw-bold ms-sm-2 text-decoration-none">Launch Studio &rarr;</a>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary bg-black py-3 px-3 px-md-4">
+    <div class="container-fluid px-0 px-md-2">
+      <a class="navbar-brand text-white fw-bold d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-layers-half text-danger fs-4"></i>
+        <span>EDITORIAL STUDIO</span>
+      </a>
+
+      <button class="navbar-toggler border-secondary" type="button" id="landing-nav-toggler" aria-controls="landingNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse mt-3 mt-lg-0" id="landingNavbar">
+        <div class="navbar-nav ms-auto align-items-lg-center gap-2 gap-lg-3">
+          <a href="index.html" class="nav-link text-white fw-semibold px-2"><i class="bi bi-house-door me-1"></i>Home</a>
+          <a href="dashboard.html" class="nav-link text-secondary px-2"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
+          <a href="board.html" class="nav-link text-secondary px-2"><i class="bi bi-kanban me-1"></i>Workflow Board</a>
+          <a href="editor.html" class="nav-link text-secondary px-2"><i class="bi bi-pencil-square me-1"></i>Write Article</a>
+          <a href="login.html" class="nav-link text-secondary px-2" id="nav-auth-link"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
+          <a href="dashboard.html" class="btn btn-orange btn-sm rounded-pill px-3 py-2 py-lg-1 fw-bold mt-2 mt-lg-0">Open Studio</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container my-4 my-md-5 py-2 py-md-3 px-3">
+    <div class="mb-3">
+      <span class="badge rounded-pill bg-dark border border-secondary text-secondary px-3 py-2 text-uppercase text-wrap" style="letter-spacing: 0.5px;">
+        <i class="bi bi-stars text-danger me-1"></i> Editorial Platform for Academic &amp; Tech Teams
+      </span>
     </div>
 
-    <div class="sidebar-menu">
-      <div class="menu-label">Navigation</div>
-      <a href="index.html" class="nav-link active">Dashboard</a>
-      <a href="content.html" class="nav-link">All Articles</a>
-      <a href="board.html" class="nav-link">Editorial Board</a>
-      <a href="editor.html" class="nav-link btn-create">+ Write Article</a>
+    <h1 class="hero-title text-white mb-3">
+      Content workflows that<br class="d-none d-sm-inline"> adapt to how you work
+    </h1>
+
+    <p class="text-secondary hero-subtitle mb-4">
+      Experience creative freedom with customizable editorial workflows.
+      From initial drafting and live previewing to orchestrated content releases. Built with Bootstrap 5.3 by Devansh &amp; Ayush.
+    </p>
+
+    <div class="d-grid d-sm-flex flex-wrap gap-2 gap-sm-3 mb-4 mb-md-5">
+      <a href="dashboard.html" class="btn btn-light rounded-pill px-4 py-2 fw-bold text-dark">
+        <i class="bi bi-speedometer2 me-1"></i> Open Studio Dashboard
+      </a>
+      <a href="board.html" class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-bold text-white">
+        <i class="bi bi-kanban me-1"></i> View Kanban Board
+      </a>
+      <a href="editor.html" class="btn btn-orange rounded-pill px-4 py-2 fw-bold">
+        <i class="bi bi-eye me-1"></i> Open Live Editor
+      </a>
     </div>
 
-    <div class="sidebar-user">
-      <div class="user-avatar" id="user-avatar">D</div>
-      <div>
-        <select id="current-user" class="user-select" aria-label="Current author"></select>
-        <div class="user-role" id="user-role">Editor</div>
+    <div class="studio-window mb-5">
+      <div class="window-topbar d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <span class="window-dot" style="background-color: #ff5f56;"></span>
+          <span class="window-dot" style="background-color: #ffbd2e;"></span>
+          <span class="window-dot" style="background-color: #27c93f;"></span>
+          <span class="ms-1 ms-sm-2 fw-bold text-dark"><i class="bi bi-terminal me-1 text-danger"></i>Editorial Studio &bull; Live Preview</span>
+        </div>
+        <div class="d-flex align-items-center flex-wrap gap-2">
+          <span class="badge bg-secondary-subtle text-dark border">Lead: Devansh</span>
+          <span class="badge bg-secondary-subtle text-dark border">Reviewer: Ayush</span>
+        </div>
+      </div>
+
+      <div class="p-3 p-md-4 bg-white text-dark">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom flex-wrap gap-2">
+          <div>
+            <div class="text-secondary text-uppercase fw-bold" style="font-size: 11px;">Current Active Pipeline</div>
+            <div class="h4 text-dark fw-bold mb-0">Academic &amp; Engineering Publications</div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-warning text-dark px-3 py-2" id="preview-review-count"><i class="bi bi-clock me-1"></i>1 Pending Review</span>
+            <span class="badge bg-success px-3 py-2" id="preview-published-count"><i class="bi bi-check-circle me-1"></i>1 Published</span>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 responsive-table">
+            <thead>
+              <tr class="text-secondary small text-uppercase">
+                <th>Article Title</th>
+                <th>Category</th>
+                <th>Author</th>
+                <th>Stage</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="preview-table-body">
+              <tr>
+                <td data-label="Article">
+                  <span class="fw-bold text-dark">HTML5 &amp; CSS3 Project Guide</span>
+                  <div class="text-secondary small">Comprehensive web design workflow documentation</div>
+                </td>
+                <td data-label="Category"><span class="badge bg-light text-dark border">Web Dev</span></td>
+                <td data-label="Author">Devansh</td>
+                <td data-label="Stage"><span class="badge bg-warning text-dark"><i class="bi bi-clock me-1"></i>In Review</span></td>
+                <td data-label="Action"><a href="editor.html" class="btn btn-outline-dark btn-sm rounded-pill px-3">Review</a></td>
+              </tr>
+              <tr>
+                <td data-label="Article">
+                  <span class="fw-bold text-dark">Database Management Systems</span>
+                  <div class="text-secondary small">Relational database schemas and query indexing</div>
+                </td>
+                <td data-label="Category"><span class="badge bg-light text-dark border">Database</span></td>
+                <td data-label="Author">Ayush</td>
+                <td data-label="Stage"><span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Published</span></td>
+                <td data-label="Action"><a href="board.html" class="btn btn-outline-dark btn-sm rounded-pill px-3">View</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="p-3 bg-light border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span class="text-secondary small">Click Preview on any story or open the live split-screen editor.</span>
+        <a href="dashboard.html" class="btn btn-orange btn-sm rounded-pill px-3 fw-bold">Explore Full Dashboard &rarr;</a>
+      </div>
+    </div>
+
+    <div class="row g-3 g-md-4 mb-5">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card bg-dark border-secondary p-4 h-100 rounded-3">
+          <div class="h5 text-white fw-bold mb-2">
+            <i class="bi bi-eye text-danger me-2"></i>Real-Time Live Preview
+          </div>
+          <p class="text-secondary small mb-0">
+            Preview article headings, formatting, word count, and mobile/desktop layouts in real time as you write.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card bg-dark border-secondary p-4 h-100 rounded-3">
+          <div class="h5 text-white fw-bold mb-2">
+            <i class="bi bi-kanban text-warning me-2"></i>Visual Kanban Board
+          </div>
+          <p class="text-secondary small mb-0">
+            Inspect stories column by column. Evaluate team submissions and move articles through the publication cycle.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-12 col-lg-4">
+        <div class="card bg-dark border-secondary p-4 h-100 rounded-3">
+          <div class="h5 text-white fw-bold mb-2">
+            <i class="bi bi-phone text-primary me-2"></i>Fully Responsive UI
+          </div>
+          <p class="text-secondary small mb-0">
+            Adaptive Bootstrap 5.3 grid, collapsible mobile navigation drawer, and mobile-ready tables across every page.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card bg-dark border-secondary p-3 text-center mb-4">
+      <div class="d-flex justify-content-center align-items-center flex-wrap gap-2 gap-md-3 small text-secondary">
+        <span class="fw-bold text-white"><i class="bi bi-cpu me-1 text-danger"></i>Tech Stack:</span>
+        <span class="badge bg-black border border-secondary text-white">HTML5 Semantic</span>
+        <span class="badge bg-black border border-secondary text-white">CSS3 Modern</span>
+        <span class="badge bg-black border border-secondary text-white">Bootstrap 5.3</span>
+        <span class="badge bg-black border border-secondary text-white">Bootstrap Icons</span>
+        <span class="badge bg-black border border-secondary text-white">Live Preview</span>
       </div>
     </div>
   </div>
 
-  <div class="main-content">
-    <div class="page-header">
-      <div>
-        <h1 class="page-title">Editorial Dashboard</h1>
-        <p class="page-subtitle" id="welcome-line">Loading the article library...</p>
-      </div>
-      <div style="display: flex; gap: 8px;">
-        <button type="button" class="btn btn-secondary" id="reset-data">Reset Sample Data</button>
-        <a href="board.html" class="btn btn-secondary">Editorial Board</a>
-        <a href="editor.html" class="btn btn-primary">+ New Article</a>
-      </div>
+  <footer class="border-top border-secondary py-4 px-3 text-center text-secondary small bg-black">
+    <div class="d-flex justify-content-center gap-2 gap-sm-3 mb-2 flex-wrap">
+      <a href="index.html" class="text-secondary text-decoration-none">Home</a>
+      <span class="text-secondary">&bull;</span>
+      <a href="dashboard.html" class="text-secondary text-decoration-none">Dashboard</a>
+      <span class="text-secondary">&bull;</span>
+      <a href="board.html" class="text-secondary text-decoration-none">Workflow Board</a>
+      <span class="text-secondary">&bull;</span>
+      <a href="editor.html" class="text-secondary text-decoration-none">Article Editor</a>
+      <span class="text-secondary">&bull;</span>
+      <a href="login.html" class="text-secondary text-decoration-none">Login</a>
     </div>
+    <p class="mb-0">Editorial Workflow &amp; Content Studio &bull; Mini Project 2026 &bull; Developed by Devansh &amp; Ayush</p>
+  </footer>
 
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-title">Total Articles</div>
-        <div class="stat-value" id="stat-total">0</div>
-        <div class="stat-desc" id="stat-total-desc">Saved in this browser</div>
-      </div>
-      <div class="stat-card orange">
-        <div class="stat-title">Under Review</div>
-        <div class="stat-value" id="stat-review">0</div>
-        <div class="stat-desc">Pending approval</div>
-      </div>
-      <div class="stat-card blue">
-        <div class="stat-title">Scheduled</div>
-        <div class="stat-value" id="stat-scheduled">0</div>
-        <div class="stat-desc">Ready for release</div>
-      </div>
-      <div class="stat-card green">
-        <div class="stat-title">Published</div>
-        <div class="stat-value" id="stat-published">0</div>
-        <div class="stat-desc" id="stat-published-desc">Live on portal</div>
-      </div>
-    </div>
-
-    <div class="dashboard-row">
-      <div>
-        <div class="card">
-          <div class="card-title">
-            <span>Recent Articles</span>
-            <a href="content.html" class="btn btn-sm">View All</a>
-          </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>Title</th>
-                  <th>Author</th>
-                  <th>Category</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="recent-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <div class="card-title">
-            <span>Workflow Stages</span>
-          </div>
-          <div class="pipeline-list" id="pipeline-list"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            <span>Project Notes</span>
-          </div>
-          <ul class="notice-list" id="notice-list"></ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="js/studio.js"></script>
-  <script src="js/dashboard.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

@@ -1,94 +1,152 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Editorial Board - Editorial Studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-requires-auth="true">
 
-  <div class="sidebar">
-    <div class="sidebar-header">
-      <div class="brand-title">EDITORIAL STUDIO</div>
-      <div class="brand-sub">Mini Project</div>
+  <header class="mobile-topbar">
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" class="btn btn-outline-secondary btn-sm px-2 py-1" id="sidebar-open-btn" aria-label="Open navigation menu" aria-controls="studio-sidebar" aria-expanded="false">
+        <i class="bi bi-list fs-5 text-white"></i>
+      </button>
+      <a href="index.html" class="fw-bold text-white text-decoration-none d-flex align-items-center gap-2 small">
+        <i class="bi bi-layers-half text-danger fs-5"></i>
+        <span>EDITORIAL STUDIO</span>
+      </a>
     </div>
-
-    <div class="sidebar-menu">
-      <div class="menu-label">Navigation</div>
-      <a href="index.html" class="nav-link">Dashboard</a>
-      <a href="content.html" class="nav-link">All Articles</a>
-      <a href="board.html" class="nav-link active">Editorial Board</a>
-      <a href="editor.html" class="nav-link btn-create">+ Write Article</a>
+    <div class="d-flex align-items-center gap-2">
+      <a href="editor.html" class="btn btn-orange btn-sm rounded-pill px-3 fw-bold">
+        <i class="bi bi-pencil-square me-1"></i>Write
+      </a>
+      <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-2" onclick="logoutUser()" title="Logout" aria-label="Logout">
+        <i class="bi bi-box-arrow-right"></i>
+      </button>
     </div>
+  </header>
 
-    <div class="sidebar-user">
-      <div class="user-avatar" id="user-avatar">D</div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <aside class="sidebar" id="studio-sidebar" aria-label="Studio navigation">
+    <div class="sidebar-header d-flex justify-content-between align-items-start gap-2">
       <div>
-        <select id="current-user" class="user-select" aria-label="Current author"></select>
-        <div class="user-role" id="user-role">Editor</div>
+        <div class="fw-bold text-white fs-6 d-flex align-items-center gap-2">
+          <i class="bi bi-layers-half text-danger"></i>
+          <span>EDITORIAL STUDIO</span>
+        </div>
+        <div class="text-secondary small mt-1">College Mini Project 2026</div>
       </div>
-    </div>
-  </div>
-
-  <div class="main-content">
-    <div class="page-header">
-      <div>
-        <h1 class="page-title">Editorial Workflow Board</h1>
-        <p class="page-subtitle">Drag a card to another column, or use the stage button, to move it through review.</p>
-      </div>
-      <div>
-        <a href="editor.html" class="btn btn-primary">+ Add New Story</a>
-      </div>
+      <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none px-2 py-0" id="sidebar-close-btn" aria-label="Close navigation menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
     </div>
 
-    <div class="filter-bar">
-      <div>
-        <select id="author-filter" class="form-control" aria-label="Filter by author">
-          <option value="all">All Authors</option>
-        </select>
+    <nav class="sidebar-menu">
+      <div class="text-secondary text-uppercase px-2 py-1 small fw-bold" style="font-size: 10px; letter-spacing: 0.5px;">Navigation</div>
+      <a href="index.html" class="nav-link"><i class="bi bi-house-door"></i> Home (Landing)</a>
+      <a href="dashboard.html" class="nav-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a href="board.html" class="nav-link active"><i class="bi bi-kanban"></i> Editorial Board</a>
+      <a href="editor.html" class="nav-link btn-orange rounded-pill text-center text-white mt-3 py-2 fw-bold justify-content-center"><i class="bi bi-pencil-square"></i> Write Article</a>
+    </nav>
+
+    <div class="sidebar-user justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <div class="user-avatar" id="sidebar-avatar">A</div>
+        <div>
+          <div class="fw-bold text-white small" id="sidebar-username">admin</div>
+          <div class="text-secondary small" style="font-size: 11px;">Lead Editor &bull; Admin</div>
+        </div>
       </div>
-      <div style="font-size: 12px; color: #666;">
-        Total: <strong id="board-total">0</strong> active cards
+      <button type="button" class="btn btn-outline-secondary btn-sm px-2 py-1" onclick="logoutUser()" title="Logout" aria-label="Logout">
+        <i class="bi bi-box-arrow-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="card card-dark p-3 p-md-4 mb-4 rounded-3 shadow-sm">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+            <h1 class="h4 text-white fw-bold mb-0">Editorial Workflow Board</h1>
+            <span class="badge bg-secondary">Kanban View</span>
+          </div>
+          <p class="text-secondary small mb-0">Visual pipeline tracking articles from initial concept to live release.</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="dashboard.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3"><i class="bi bi-arrow-left me-1"></i>Dashboard</a>
+          <a href="editor.html" class="btn btn-orange btn-sm rounded-pill px-3 fw-bold"><i class="bi bi-plus-lg me-1"></i>Add Story</a>
+        </div>
       </div>
     </div>
 
-    <div class="board-columns">
-      <div class="board-column" data-status="draft">
-        <div class="col-header">
-          <span>Drafts</span>
-          <span class="col-count" id="count-draft">0</span>
+    <div class="d-flex gap-2 mb-4 flex-wrap">
+      <button type="button" class="btn btn-dark btn-sm border-secondary text-white rounded-pill px-3 topic-filter active" data-topic="All" onclick="filterBoard('All')"><i class="bi bi-funnel me-1"></i>All Topics</button>
+      <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 text-secondary topic-filter" data-topic="Web Dev" onclick="filterBoard('Web Dev')">Web Dev</button>
+      <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 text-secondary topic-filter" data-topic="Database" onclick="filterBoard('Database')">Database</button>
+      <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 text-secondary topic-filter" data-topic="Networking" onclick="filterBoard('Networking')">Networking</button>
+      <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 text-secondary topic-filter" data-topic="Cloud Architecture" onclick="filterBoard('Cloud Architecture')">Cloud Architecture</button>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-xl-4">
+        <div class="card card-dark p-3 h-100 rounded-3 shadow-sm">
+          <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-pencil text-secondary"></i>
+              <span class="fw-bold text-white">Drafts</span>
+            </div>
+            <span class="badge bg-secondary rounded-pill" id="board-draft-count">1 Story</span>
+          </div>
+
+          <div id="board-draft-list"></div>
         </div>
-        <div id="col-draft"></div>
       </div>
 
-      <div class="board-column" data-status="review">
-        <div class="col-header">
-          <span>In Review</span>
-          <span class="col-count" id="count-review">0</span>
+      <div class="col-12 col-md-6 col-xl-4">
+        <div class="card card-dark p-3 h-100 rounded-3 shadow-sm">
+          <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-clock-history text-warning"></i>
+              <span class="fw-bold text-white">In Peer Review</span>
+            </div>
+            <span class="badge bg-warning text-dark rounded-pill" id="board-review-count">1 Story</span>
+          </div>
+
+          <div id="board-review-list"></div>
         </div>
-        <div id="col-review"></div>
       </div>
 
-      <div class="board-column" data-status="scheduled">
-        <div class="col-header">
-          <span>Scheduled</span>
-          <span class="col-count" id="count-scheduled">0</span>
-        </div>
-        <div id="col-scheduled"></div>
-      </div>
+      <div class="col-12 col-md-12 col-xl-4">
+        <div class="card card-dark p-3 h-100 rounded-3 shadow-sm">
+          <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-check2-circle text-success"></i>
+              <span class="fw-bold text-white">Published</span>
+            </div>
+            <span class="badge bg-success rounded-pill" id="board-published-count">1 Story</span>
+          </div>
 
-      <div class="board-column" data-status="published">
-        <div class="col-header">
-          <span>Published</span>
-          <span class="col-count" id="count-published">0</span>
+          <div id="board-published-list"></div>
         </div>
-        <div id="col-published"></div>
       </div>
     </div>
-  </div>
 
-  <script src="js/studio.js"></script>
-  <script src="js/board.js"></script>
+    <div class="card card-dark p-3 mt-4 rounded-3 border-secondary">
+      <div class="d-flex align-items-start align-items-sm-center gap-3 text-secondary small">
+        <i class="bi bi-info-circle text-warning fs-5 flex-shrink-0"></i>
+        <span>
+          <strong class="text-white">Editorial Workflow Rule:</strong> All stories start as Drafts, require Lead Editor approval in Peer Review, and then transition to Published. Click the eye icon on any card to open a live article preview.
+        </span>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>

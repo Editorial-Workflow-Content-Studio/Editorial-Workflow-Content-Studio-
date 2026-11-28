@@ -1,126 +1,307 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Article Editor - Editorial Studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-requires-auth="true">
 
-  <div class="sidebar">
-    <div class="sidebar-header">
-      <div class="brand-title">EDITORIAL STUDIO</div>
-      <div class="brand-sub">Mini Project</div>
+  <header class="mobile-topbar">
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" class="btn btn-outline-secondary btn-sm px-2 py-1" id="sidebar-open-btn" aria-label="Open navigation menu" aria-controls="studio-sidebar" aria-expanded="false">
+        <i class="bi bi-list fs-5 text-white"></i>
+      </button>
+      <a href="index.html" class="fw-bold text-white text-decoration-none d-flex align-items-center gap-2 small">
+        <i class="bi bi-layers-half text-danger fs-5"></i>
+        <span>EDITORIAL STUDIO</span>
+      </a>
     </div>
-
-    <div class="sidebar-menu">
-      <div class="menu-label">Navigation</div>
-      <a href="index.html" class="nav-link">Dashboard</a>
-      <a href="content.html" class="nav-link">All Articles</a>
-      <a href="board.html" class="nav-link">Editorial Board</a>
-      <a href="editor.html" class="nav-link btn-create active">+ Write Article</a>
+    <div class="d-flex align-items-center gap-2">
+      <a href="dashboard.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+        <i class="bi bi-speedometer2 me-1"></i>Dashboard
+      </a>
+      <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-2" onclick="logoutUser()" title="Logout" aria-label="Logout">
+        <i class="bi bi-box-arrow-right"></i>
+      </button>
     </div>
+  </header>
 
-    <div class="sidebar-user">
-      <div class="user-avatar" id="user-avatar">D</div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <aside class="sidebar" id="studio-sidebar" aria-label="Studio navigation">
+    <div class="sidebar-header d-flex justify-content-between align-items-start gap-2">
       <div>
-        <select id="current-user" class="user-select" aria-label="Current author"></select>
-        <div class="user-role" id="user-role">Editor</div>
+        <div class="fw-bold text-white fs-6 d-flex align-items-center gap-2">
+          <i class="bi bi-layers-half text-danger"></i>
+          <span>EDITORIAL STUDIO</span>
+        </div>
+        <div class="text-secondary small mt-1">College Mini Project 2026</div>
       </div>
-    </div>
-  </div>
-
-  <div class="main-content">
-    <div class="page-header">
-      <div>
-        <h1 class="page-title" id="editor-heading">Article Editor</h1>
-        <p class="page-subtitle" id="editor-subheading">Write, edit, and submit articles to the workflow.</p>
-      </div>
-      <div style="display: flex; gap: 8px;">
-        <a href="content.html" class="btn btn-secondary">Back to List</a>
-        <button type="button" class="btn btn-primary" data-save="draft">Save Draft</button>
-        <button type="button" class="btn btn-success" data-save="review">Submit for Review</button>
-      </div>
+      <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none px-2 py-0" id="sidebar-close-btn" aria-label="Close navigation menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
     </div>
 
-    <div id="form-alert" class="form-alert" hidden></div>
+    <nav class="sidebar-menu">
+      <div class="text-secondary text-uppercase px-2 py-1 small fw-bold" style="font-size: 10px; letter-spacing: 0.5px;">Navigation</div>
+      <a href="index.html" class="nav-link"><i class="bi bi-house-door"></i> Home (Landing)</a>
+      <a href="dashboard.html" class="nav-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a href="board.html" class="nav-link"><i class="bi bi-kanban"></i> Editorial Board</a>
+      <a href="editor.html" class="nav-link btn-orange rounded-pill text-center text-white mt-3 py-2 fw-bold active justify-content-center"><i class="bi bi-pencil-square"></i> Write Article</a>
+    </nav>
 
-    <div class="card">
-      <div class="card-title">Article Details</div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label" for="article-title">Article Title</label>
-          <input type="text" id="article-title" class="form-control" placeholder="Give the article a clear title">
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="article-slug">Article URL Slug</label>
-          <input type="text" id="article-slug" class="form-control" placeholder="article-url-slug">
+    <div class="sidebar-user justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <div class="user-avatar" id="sidebar-avatar">A</div>
+        <div>
+          <div class="fw-bold text-white small" id="sidebar-username">admin</div>
+          <div class="text-secondary small" style="font-size: 11px;">Lead Editor &bull; Admin</div>
         </div>
       </div>
-
-      <div class="form-row-3">
-        <div class="form-group">
-          <label class="form-label" for="article-category">Category</label>
-          <select id="article-category" class="form-control"></select>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="article-author">Author</label>
-          <select id="article-author" class="form-control"></select>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="article-status">Workflow Status</label>
-          <select id="article-status" class="form-control"></select>
-        </div>
-      </div>
-
-      <div class="form-group" id="schedule-group" hidden>
-        <label class="form-label" for="article-schedule">Publish Date</label>
-        <input type="datetime-local" id="article-schedule" class="form-control">
-      </div>
+      <button type="button" class="btn btn-outline-secondary btn-sm px-2 py-1" onclick="logoutUser()" title="Logout" aria-label="Logout">
+        <i class="bi bi-box-arrow-right"></i>
+      </button>
     </div>
+  </aside>
 
-    <div class="card">
-      <div class="card-title">Content Editor</div>
+  <main class="main-content">
+    <div class="card card-dark p-3 p-md-4 mb-3 mb-md-4 rounded-3 shadow-sm">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+            <h1 class="h4 text-white fw-bold mb-0" id="editor-header-title">Article Editor</h1>
+            <span class="badge bg-secondary">Studio Form</span>
+            <span class="badge bg-success-subtle text-success border border-success-subtle d-inline-flex align-items-center gap-1">
+              <span class="live-dot"></span> Live Preview
+            </span>
+          </div>
+          <p class="text-secondary small mb-0">Draft, format, and inspect your article in real time before publishing.</p>
+        </div>
 
-      <div class="editor-toolbar">
-        <button type="button" data-before="**" data-after="**" data-placeholder="bold">B</button>
-        <button type="button" data-before="*" data-after="*" data-placeholder="italic"><em>I</em></button>
-        <button type="button" data-before="__" data-after="__" data-placeholder="underline"><u>U</u></button>
-        <button type="button" data-before="### " data-after="" data-placeholder="Heading">H</button>
-        <button type="button" data-before="> " data-after="" data-placeholder="Quoted line">"Quote"</button>
-        <button type="button" data-before="- " data-after="" data-placeholder="List item">&bull; List</button>
-      </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <div class="btn-group btn-group-sm" role="group" aria-label="Editor layout mode" id="editor-view-switcher">
+            <button type="button" class="btn btn-orange active" data-editor-view="split" onclick="setEditorViewMode('split')">
+              <i class="bi bi-layout-split me-1"></i>Split
+            </button>
+            <button type="button" class="btn btn-outline-secondary text-white" data-editor-view="edit" onclick="setEditorViewMode('edit')">
+              <i class="bi bi-pencil me-1"></i>Editor
+            </button>
+            <button type="button" class="btn btn-outline-secondary text-white" data-editor-view="preview" onclick="setEditorViewMode('preview')">
+              <i class="bi bi-eye me-1"></i>Preview
+            </button>
+          </div>
 
-      <textarea id="article-body" class="editor-textarea" placeholder="Write the article here. Use ### for a heading, > for a quote, and - for a list."></textarea>
-
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
-        <span style="font-size: 12px; color: #666;">Word count: <strong id="word-count">0 words</strong> · <span id="reading-time">Empty draft</span></span>
-        <div style="display: flex; gap: 8px;">
-          <button type="button" class="btn btn-secondary" id="clear-editor">Clear</button>
-          <button type="button" class="btn btn-primary" data-save="keep">Save Changes</button>
+          <a href="board.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3"><i class="bi bi-kanban me-1"></i>Board</a>
+          <a href="dashboard.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3"><i class="bi bi-arrow-left me-1"></i>Dashboard</a>
         </div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-title">Live Preview</div>
-      <div class="preview-box">
-        <h2 class="preview-title" id="preview-title">Untitled article</h2>
-        <div class="preview-meta" id="preview-meta"></div>
-        <div class="preview-body" id="preview-body"></div>
+    <div class="row g-4 align-items-start">
+      <div class="col-12 col-lg-6" id="editor-form-col">
+        <div class="card card-dark p-3 p-md-4 rounded-3 shadow-sm">
+          <div class="fw-bold text-white mb-3 pb-2 border-bottom border-secondary d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span class="d-flex align-items-center gap-2">
+              <i class="bi bi-pencil-square text-danger"></i>
+              <span>Story Content Configuration</span>
+            </span>
+            <span class="text-secondary small fw-normal" id="editor-char-count">0 chars</span>
+          </div>
+
+          <form id="article-form">
+            <input type="hidden" id="article-id" value="">
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-sm-8">
+                <label for="article-title" class="form-label text-secondary small text-uppercase fw-bold">Article Title</label>
+                <input type="text" id="article-title" class="form-control bg-dark text-white border-secondary" placeholder="e.g. Operating Systems Basics" required>
+              </div>
+              <div class="col-12 col-sm-4">
+                <label for="article-author" class="form-label text-secondary small text-uppercase fw-bold">Author</label>
+                <input type="text" id="article-author" class="form-control bg-dark text-white border-secondary" value="Devansh">
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-sm-6">
+                <label for="article-category" class="form-label text-secondary small text-uppercase fw-bold">Topic Category</label>
+                <select id="article-category" class="form-select bg-dark text-white border-secondary">
+                  <option value="Web Dev">Web Dev</option>
+                  <option value="Database">Database</option>
+                  <option value="Networking">Networking</option>
+                  <option value="Cloud Architecture">Cloud Architecture</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="article-stage" class="form-label text-secondary small text-uppercase fw-bold">Workflow Status</label>
+                <select id="article-stage" class="form-select bg-dark text-white border-secondary">
+                  <option value="Draft">Draft</option>
+                  <option value="In Review" selected>In Review</option>
+                  <option value="Published">Published</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="article-abstract" class="form-label text-secondary small text-uppercase fw-bold">Short Abstract</label>
+              <input type="text" id="article-abstract" class="form-control bg-dark text-white border-secondary" placeholder="Brief summary of the article...">
+            </div>
+
+            <div class="mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-1 flex-wrap gap-1">
+                <label for="article-content" class="form-label text-secondary small text-uppercase fw-bold mb-0">Full Article Content</label>
+                <span class="text-secondary" style="font-size: 11px;">Supports ## Heading, **bold**, *italic*, - list, &gt; quote, `code`</span>
+              </div>
+              <div class="editor-toolbar" role="toolbar" aria-label="Formatting toolbar">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="insertFormatting('## ', '')" title="Heading">H2</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="insertFormatting('### ', '')" title="Subheading">H3</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 fw-bold" onclick="insertFormatting('**', '**')" title="Bold">B</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 fst-italic" onclick="insertFormatting('*', '*')" title="Italic">I</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="insertFormatting('- ', '')" title="Bullet List"><i class="bi bi-list-ul"></i></button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="insertFormatting('> ', '')" title="Blockquote"><i class="bi bi-quote"></i></button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="insertFormatting('`', '`')" title="Inline Code"><i class="bi bi-code"></i></button>
+              </div>
+              <textarea id="article-content" class="form-control bg-dark text-white border-secondary font-monospace editor-textarea-with-toolbar" rows="8" placeholder="Write article content here..."></textarea>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+              <button type="submit" id="btn-submit" class="btn btn-orange rounded-pill px-4 fw-bold">
+                <i class="bi bi-send me-1"></i> Submit for Review
+              </button>
+              <button type="button" id="btn-save-draft" class="btn btn-outline-secondary rounded-pill px-3">
+                <i class="bi bi-save me-1"></i> Save Draft
+              </button>
+              <a href="dashboard.html" class="btn btn-outline-secondary rounded-pill px-3">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6" id="editor-preview-col">
+        <div class="card card-dark p-3 p-md-4 rounded-3 shadow-sm preview-sticky">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pb-3 mb-3 border-bottom border-secondary">
+            <div class="d-flex align-items-center gap-2">
+              <span class="live-dot"></span>
+              <span class="fw-bold text-white">Live Article Preview</span>
+            </div>
+
+            <div class="d-flex align-items-center flex-wrap gap-2">
+              <div class="btn-group btn-group-sm d-none d-sm-inline-flex" role="group" aria-label="Preview viewport width" id="preview-viewport-switcher">
+                <button type="button" class="btn btn-secondary active" data-viewport="full" onclick="setPreviewViewport('full')" title="Desktop Width">
+                  <i class="bi bi-laptop"></i>
+                </button>
+                <button type="button" class="btn btn-outline-secondary text-white" data-viewport="tablet" onclick="setPreviewViewport('tablet')" title="Tablet Width">
+                  <i class="bi bi-tablet"></i>
+                </button>
+                <button type="button" class="btn btn-outline-secondary text-white" data-viewport="mobile" onclick="setPreviewViewport('mobile')" title="Mobile Width (375px)">
+                  <i class="bi bi-phone"></i>
+                </button>
+              </div>
+
+              <div class="btn-group btn-group-sm" role="group" aria-label="Preview theme" id="preview-theme-switcher">
+                <button type="button" class="btn btn-light active" data-theme="light" onclick="setPreviewTheme('light')" title="Light Reader Theme">
+                  <i class="bi bi-sun"></i>
+                </button>
+                <button type="button" class="btn btn-outline-secondary text-white" data-theme="dark" onclick="setPreviewTheme('dark')" title="Dark Studio Theme">
+                  <i class="bi bi-moon-stars"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 small text-secondary">
+            <span id="live-preview-word-count"><i class="bi bi-file-text me-1"></i>0 words &bull; &lt; 1 min read</span>
+            <span id="live-preview-sync-status"><i class="bi bi-check2-all text-success me-1"></i>Synced live</span>
+          </div>
+
+          <div class="preview-viewport" id="live-preview-viewport">
+            <article class="preview-paper preview-paper-light" id="live-preview-paper">
+              <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
+                <span class="badge bg-secondary" id="live-preview-category">Web Dev</span>
+                <span class="badge bg-warning text-dark" id="live-preview-stage">In Review</span>
+              </div>
+
+              <h2 class="h3 fw-bold mb-2" id="live-preview-title">Untitled Article</h2>
+
+              <div class="d-flex align-items-center gap-2 mb-3 small opacity-75">
+                <span class="badge rounded-circle bg-danger p-1" id="live-preview-author-avatar" style="width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;">D</span>
+                <span class="fw-semibold" id="live-preview-author">Devansh</span>
+                <span>&bull;</span>
+                <span>Editorial Studio Preview</span>
+              </div>
+
+              <div class="preview-abstract-box mb-3" id="live-preview-abstract-wrap">
+                <span id="live-preview-abstract">Your short abstract will appear here as you type.</span>
+              </div>
+
+              <hr class="opacity-25 my-3">
+
+              <div class="preview-article-body" id="live-preview-body">
+                <p class="opacity-50 fst-italic mb-0">Start typing in the editor to see your live formatted article preview here...</p>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div style="display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 30px;">
-      <a href="content.html" class="btn btn-secondary">Cancel</a>
-      <button type="button" class="btn btn-primary" data-save="draft">Save Draft</button>
-      <button type="button" class="btn btn-success" data-save="published">Publish Article</button>
-    </div>
-  </div>
+    <div class="row g-3 g-md-4 mt-2">
+      <div class="col-12 col-md-6">
+        <div class="card card-dark h-100 rounded-3 shadow-sm">
+          <div class="card-header card-dark fw-bold text-white py-3 border-secondary d-flex justify-content-between align-items-center">
+            <span class="d-flex align-items-center gap-2">
+              <i class="bi bi-card-checklist text-warning"></i>
+              <span>Editorial Checklist</span>
+            </span>
+            <span class="badge bg-secondary" id="checklist-progress-badge">1/4 Ready</span>
+          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item card-dark small text-secondary py-2 border-secondary d-flex align-items-center gap-2" id="check-title">
+              <i class="bi bi-circle text-secondary"></i> Clear descriptive article title
+            </li>
+            <li class="list-group-item card-dark small text-secondary py-2 border-secondary d-flex align-items-center gap-2" id="check-abstract">
+              <i class="bi bi-circle text-secondary"></i> Concise abstract summary
+            </li>
+            <li class="list-group-item card-dark small text-secondary py-2 border-secondary d-flex align-items-center gap-2" id="check-content">
+              <i class="bi bi-circle text-secondary"></i> Article body content written
+            </li>
+            <li class="list-group-item card-dark small text-secondary py-2 border-secondary d-flex align-items-center gap-2" id="check-stage">
+              <i class="bi bi-check-circle-fill text-success"></i> Category &amp; workflow stage set
+            </li>
+          </ul>
+        </div>
+      </div>
 
-  <script src="js/studio.js"></script>
-  <script src="js/editor.js"></script>
+      <div class="col-12 col-md-6">
+        <div class="card card-dark h-100 rounded-3 shadow-sm">
+          <div class="card-header card-dark fw-bold text-white py-3 border-secondary d-flex align-items-center gap-2">
+            <i class="bi bi-people text-info"></i>
+            <span>Editorial Team</span>
+          </div>
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="badge rounded-circle bg-danger p-2" style="width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;">D</span>
+              <div>
+                <div class="fw-bold text-white small">Devansh</div>
+                <div class="text-secondary small">Lead Editor &bull; Author</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <span class="badge rounded-circle bg-success p-2" style="width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;">A</span>
+              <div>
+                <div class="fw-bold text-white small">Ayush</div>
+                <div class="text-secondary small">Reviewer &bull; Contributor</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
